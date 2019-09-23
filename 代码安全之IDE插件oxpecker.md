@@ -7,7 +7,7 @@
 - [0x05 总结](#6)
 
 ## <span id="1">0x00 前言</span>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;随着企业不断发展壮大，业务迭代更新周期缩短，安全团队介入时间也被大大压缩。为应对这一挑战，尽可能早的暴漏出潜在的安全问题，陌陌安全团队通过充分调研分析后落地了一款JetBrains家族IDE插件oxpecker，用于开发阶段代码及三方组件安全扫描。本次分享将围绕oxpecker插件展开。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;随着企业不断发展壮大，业务迭代更新周期缩短，安全团队介入时间也被大大压缩。为应对这一挑战，尽可能早的暴漏出潜在的安全问题，队通过充分调研分析后落地了一款JetBrains家族IDE插件oxpecker，用于开发阶段代码及三方组件安全扫描。本次分享将围绕oxpecker插件展开。
 
 ## <span id="2">0x01 需求分析</span>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;专业的事应交由专业的人去做，那么白盒扫描结果审查及确定三方组件是否存在已知安全漏洞也应由安全人员完成，所以IDE插件的作用也就明确了，即不影响开发人员开发工作的前提下，自动采集所需信息上传给安全团队进行分析。<br>
@@ -36,7 +36,7 @@
  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;通过维护项目仓库地址与三方组件的对应关系，当三方组件漏洞爆发时，如Fastjson RCE，安全团队可快速响应，通过检索数据库快速定位哪些项目及其分支受危险三方组件影响，推动业务方紧急升级。<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;需要强调的是，本阶段的白盒扫描将不同于嵌入上线流程中的白盒扫描，前者自定义的扫描规则应该向安全编码规范靠拢，除了发现真实存在的安全漏洞外，还应发现潜在的不符合安全编码规范的代码，如对拼接SQL语句的检测，不管是否存在防护SQL Injection的逻辑，均应避免此类情况存在，防止因内部开发人员互相拷贝代码导致安全问题出现。<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;除此之外，在项目设计阶段做威胁建模时，安全团队通过识别潜在的安全风险并提供相应的缓解措施，如安全组件的引入（[PHP SDK](https://github.com/momosecurity/rhizobia_P.git) 、[Java SDK](https://github.com/momosecurity/rhizobia_J.git)） ，那么该阶段白盒扫描时也应加入相应的扫描逻辑，确定安全措施的实际实施情况，有助于避免上线流程中安全问题检出，降低后续维护成本。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;除此之外，在项目设计阶段做威胁建模时，安全团队通过识别潜在的安全风险并提供相应的缓解措施，如安全组件的引入（[PHP SDK](https://github.com/iicoming/rhizobia_P.git)  ，那么该阶段白盒扫描时也应加入相应的扫描逻辑，确定安全措施的实际实施情况，有助于避免上线流程中安全问题检出，降低后续维护成本。
 
 ## <span id="4">0x03 工程实现</span>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;在工程实现时，为了确保插件尽可能大的兼容性，保证开发人员安装插件时不出现兼容性问题，不使用JetBrains家族IDE已知的不再支持的API。
@@ -270,7 +270,7 @@ if (response.isEmpty()) {
 POST /ideplugin/upload/ HTTP/1.1
 accept: */*
 connection: close
-user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS ) Gecko/20100101 Momo/1.0
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS ) Gecko/20100101 Test/1.0
 Host: web.local.com
 Content-type: application/x-www-form-urlencoded
 Content-Length: 3102
@@ -283,5 +283,5 @@ param={"source":"ProjectOpen","user":"thecastle:iicoming@hotmail.com","currentRe
 
  
 ## <span id="6">0x05 总结</span> 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;本文通过介绍JetBrains家族IDE插件oxpecker的流程及实现，提供了一种保证代码安全的思路，为业内同行新增一个参考案例。目前项目已开源，[github](https://github.com/momosecurity/rhizobia_P.git)。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;本文通过介绍JetBrains家族IDE插件oxpecker的流程及实现，提供了一种保证代码安全的思路，为业内同行新增一个参考案例。目前项目已开源，[github](https://github.com/iicoming/rhizobia_P.git)。
 
