@@ -283,5 +283,5 @@ param={"source":"ProjectOpen","user":"thecastle:iicoming@hotmail.com","currentRe
 
  
 ## <span id="6">0x05 总结</span> 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;本文通过介绍JetBrains家族IDE插件oxpecker的流程及实现，提供了一种保证代码安全的思路，为业内同行新增一个参考案例。目前项目已开源，[github](https://github.com/iicoming/rhizobia_P.git)。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;本文通过介绍JetBrains家族IDE插件oxpecker的流程及实现，提供了一种保证代码安全的思路，为业内同行新增一个参考案例。目前项目已开源，[github](https://github.com/iicoming/oxpecker)。
 
